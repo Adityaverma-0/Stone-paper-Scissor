@@ -1,0 +1,455 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Exo+2:wght@300;400;600&display=swap');
+
+/* ── CSS Variables ── */
+:root {
+    --bg: #0a0a12;
+    --surface: #12121e;
+    --card: #1a1a2e;
+    --border: #2a2a4a;
+    --accent: #7c3aed;
+    --accent2: #06b6d4;
+    --accent3: #f59e0b;
+    --glow: rgba(124, 58, 237, 0.45);
+    --glow2: rgba(6, 182, 212, 0.4);
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --win: #10b981;
+    --lose: #ef4444;
+    --draw: #3b82f6;
+}
+
+/* ── Reset & Base ── */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Exo 2', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ── Animated grid background ── */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(124, 58, 237, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124, 58, 237, 0.06) 1px, transparent 1px);
+    background-size: 44px 44px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ── Radial glow orbs ── */
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 60% 40% at 20% 10%, rgba(124, 58, 237, 0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 80% 80%, rgba(6, 182, 212, 0.14) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ── Header ── */
+header {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 48px 24px 20px;
+    width: 100%;
+}
+
+header h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.6rem, 5vw, 2.8rem);
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    background: linear-gradient(135deg, #c4b5fd 0%, #7c3aed 40%, #06b6d4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    margin-bottom: 8px;
+    animation: titlePulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes titlePulse {
+    0% {
+        filter: drop-shadow(0 0 10px rgba(124, 58, 237, 0.5));
+    }
+
+    100% {
+        filter: drop-shadow(0 0 22px rgba(6, 182, 212, 0.6));
+    }
+}
+
+header p {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(0.8rem, 2.5vw, 1.1rem);
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+/* ── Divider line ── */
+header::after {
+    content: '';
+    display: block;
+    margin: 20px auto 0;
+    width: 200px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent);
+    border-radius: 2px;
+}
+
+/* ── Choices container ── */
+.choices {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
+    padding: 40px 24px;
+    flex-wrap: wrap;
+}
+
+/* ── Individual choice card ── */
+.choice {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    border-radius: 20px;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition:
+        transform 0.22s cubic-bezier(.34, 1.56, .64, 1),
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+    overflow: hidden;
+}
+
+/* Shine sweep on hover */
+.choice::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.07) 50%, transparent 60%);
+    transform: translateX(-100%);
+    transition: transform 0.45s ease;
+    border-radius: inherit;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Corner accent */
+.choice::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 32px;
+    height: 32px;
+    border-top: 2px solid var(--accent);
+    border-right: 2px solid var(--accent);
+    border-radius: 0 20px 0 0;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.choice:hover::before {
+    transform: translateX(100%);
+}
+
+.choice:hover::after {
+    opacity: 1;
+}
+
+.choice:hover {
+    transform: translateY(-10px) scale(1.06);
+    border-color: var(--accent2);
+    box-shadow:
+        0 0 0 1px rgba(6, 182, 212, 0.3),
+        0 16px 40px rgba(0, 0, 0, 0.5),
+        0 0 30px var(--glow2);
+}
+
+.choice:active {
+    transform: translateY(-4px) scale(0.97);
+    transition-duration: 0.08s;
+}
+
+/* Per-choice accent colors */
+#rock:hover {
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.3), 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(245, 158, 11, 0.3);
+}
+
+#paper:hover {
+    border-color: #10b981;
+    box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.3), 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(16, 185, 129, 0.3);
+}
+
+#scissors:hover {
+    border-color: #06b6d4;
+    box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.3), 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(6, 182, 212, 0.3);
+}
+
+#rock::after {
+    border-color: #f59e0b;
+}
+
+#paper::after {
+    border-color: #10b981;
+}
+
+#scissors::after {
+    border-color: #06b6d4;
+}
+
+/* Labels below each card */
+.choice img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+    transition: transform 0.22s ease;
+    position: relative;
+    z-index: 2;
+}
+
+.choice:hover img {
+    transform: scale(1.12) rotate(-3deg);
+}
+
+/* Choice labels via data or ::after trick — add labels using background label at bottom */
+.choice[id="rock"] {
+    --label: "ROCK";
+}
+
+.choice[id="paper"] {
+    --label: "PAPER";
+}
+
+.choice[id="scissors"] {
+    --label: "SCISSORS";
+}
+
+/* ── Score Board ── */
+.score-borde {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: 0;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 0 24px 36px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    width: min(320px, 90vw);
+}
+
+.score-borde::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 100%;
+    background: linear-gradient(180deg, transparent, var(--border), transparent);
+}
+
+.score {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 22px 16px 18px;
+    gap: 4px;
+    position: relative;
+}
+
+.score p:first-child {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #c4b5fd, #7c3aed);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    transition: transform 0.3s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.score:last-child p:first-child {
+    background: linear-gradient(135deg, #67e8f9, #06b6d4);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.score p:last-child {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+/* ── Message container ── */
+.msg-container {
+    position: relative;
+    z-index: 1;
+    width: min(480px, 90vw);
+    margin: 0 24px 48px;
+}
+
+#msg {
+    display: block;
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(0.85rem, 2.5vw, 1.1rem);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 18px 32px;
+    border-radius: 14px;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    color: var(--text);
+    transition:
+        background-color 0.35s ease,
+        color 0.2s ease,
+        box-shadow 0.35s ease,
+        transform 0.2s cubic-bezier(.34, 1.56, .64, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+#msg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.07;
+    background: inherit;
+    filter: blur(12px);
+    pointer-events: none;
+}
+
+/* Override JS-set background with enhanced versions */
+#msg[style*="green"] {
+    background-color: rgba(16, 185, 129, 0.15) !important;
+    border-color: var(--win);
+    color: #6ee7b7 !important;
+    box-shadow: 0 0 24px rgba(16, 185, 129, 0.25), inset 0 0 20px rgba(16, 185, 129, 0.05);
+}
+
+#msg[style*="red"] {
+    background-color: rgba(239, 68, 68, 0.15) !important;
+    border-color: var(--lose);
+    color: #fca5a5 !important;
+    box-shadow: 0 0 24px rgba(239, 68, 68, 0.25), inset 0 0 20px rgba(239, 68, 68, 0.05);
+}
+
+#msg[style*="Blue"],
+#msg[style*="blue"] {
+    background-color: rgba(59, 130, 246, 0.15) !important;
+    border-color: var(--draw);
+    color: #93c5fd !important;
+    box-shadow: 0 0 24px rgba(59, 130, 246, 0.25), inset 0 0 20px rgba(59, 130, 246, 0.05);
+}
+
+/* ── Score pop animation (triggered via JS score change) ── */
+@keyframes scorePop {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.35);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes msgBounce {
+    0% {
+        transform: scale(0.95);
+        opacity: 0.5;
+    }
+
+    60% {
+        transform: scale(1.03);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+    .choices {
+        gap: 16px;
+        padding: 28px 16px;
+    }
+
+    .choice {
+        width: 110px;
+        height: 110px;
+    }
+
+    .choice img {
+        width: 62px;
+        height: 62px;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+}
+
+/* ── Scrollbar styling ── */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
